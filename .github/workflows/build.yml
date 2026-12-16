@@ -1,0 +1,41 @@
+name: Build Midnight OS
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run package
+      - name: Preserve application bundles and executable permissions
+        shell: bash
+        run: tar -czf Midnight-OS-${{ runner.os }}-${{ runner.arch }}.tar.gz -C dist .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Midnight-OS-${{ runner.os }}-${{ runner.arch }}
+          path: Midnight-OS-*.tar.gz
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir web
+          cp index.html style.css desktop.js apps.js browser.js navigation.js lake.png midnight.svg web/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Midnight-OS-Web
+          path: web/
