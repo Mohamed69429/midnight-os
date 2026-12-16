@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src https://en.wikipedia.org; frame-src https: http:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Midnight OS</title>
+<link rel="icon" href="midnight.svg">
+<link rel="stylesheet" href="style.css">
+<body>
+<div id="wall"></div>
+<header>
+<button id="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="#c0b1ff"><path d="M21 15A10 10 0 0 1 9 2a10.4 10.4 0 1 0 12 13"/><path d="M16 1l1.3 4.7L22 7l-4.7 1.3L16 13l-1.3-4.7L10 7l4.7-1.3Z"/></svg>Midnight OS</button>
+<span id="active">Desktop</span>
+<div style="flex:1"></div>
+<button id="search" aria-label="Search apps"></button>
+<button id="network" aria-label="Connection status"></button>
+<button id="sound" aria-label="Mute"></button>
+<button id="controls" aria-label="Settings"></button>
+<button id="date"></button>
+</header>
+<main>
+<div id="clock"><time></time><div></div></div>
+<div id="shortcuts"></div>
+</main>
+<nav></nav>
+<aside hidden></aside>
+<script src="desktop.js"></script>
+<script src="apps.js"></script>
+<script src="navigation.js"></script>
+<script src="browser.js"></script>
+</body>
+</html>
